@@ -1,0 +1,38 @@
+quarkus:
+  devservices:
+    enabled: false
+
+  http:
+    port: ${MS_PEDIDOS_HOST_PORT:8081}
+    cors:
+      origins: "*"
+
+  datasource:
+    db-kind: ${MS_DB_KIND:postgresql}
+    username: ${MS_DB_USERNAME:root}
+    password: ${MS_DB_PASSWORD:rootpassword}
+    reactive:
+      url: ${MS_DB_URL:postgresql://localhost:5432/db_pedidos}
+    devservices:
+      enabled: false
+
+  hibernate-orm:
+    schema-management:
+      strategy: ${MS_SCHEMA_STRATEGY:update}
+    log:
+      sql: ${MS_LOG_SQL:true}
+
+rabbitmq-host: ${MS_RABBITMQ_HOST:localhost}
+rabbitmq-port: ${MS_RABBITMQ_PORT:5672}
+rabbitmq-username: ${MS_RABBITMQ_USER:admin}
+rabbitmq-password: ${MS_RABBITMQ_PASS:adminpassword}
+
+mp:
+  messaging:
+    outgoing:
+      pedidos-out:
+        connector: ${MS_GENERAL_MESSAGING_CONNECTOR:smallrye-rabbitmq}
+        exchange:
+          name: ${MS_GENERAL_MESSAGING_PEDIDOS_EXCHANGE:pedidos-exchange}
+          type: ${MS_GENERAL_MESSAGING_EXCHANGE_TYPE:topic}
+        auto-bind: ${MS_GENERAL_MESSAGING_AUTO_BIND:true}

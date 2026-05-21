@@ -1,0 +1,17 @@
+
+public class Pedido {
+
+    public Long id;
+
+    public String cliente;
+
+    public String producto;
+
+    public Integer cantidad;
+
+    public BigDecimal precioTotal;
+
+    public String estado;
+
+    public Instant fechaCreacion;
+}

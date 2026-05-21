@@ -1,0 +1,24 @@
+server:
+  port: ${EJ_PEDIDOS_HOST_PORT:0000}
+
+spring:
+  application:
+    name: ${EJ_PEDIDOS_NAME:none}
+
+  datasource:
+    # Combinando MS_DB_URL, USERNAME y PASSWORD
+    url: ${EJ_PEDIDOS_DB_URL:none}
+    username: ${EJ_PEDIDOS_DB_USERNAME:none}
+    password: ${EJ_PEDIDOS_DB_PASSWORD:none}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+
+      ddl-auto: update
+
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false

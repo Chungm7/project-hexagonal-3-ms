@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # -----------------------------------------------------------
+  # 1. BROKER DE MENSAJES (RabbitMQ)
+  # -----------------------------------------------------------
+  rabbitmq:
+    image: ${RABBITMQ_IMG}
+    container_name: ${RABBITMQ_CONTAINER_NAME}
+    ports:
+      # Formato: "${PUERTO_HOST}:PUERTO_CONTENEDOR"
+      - "${RABBITMQ_HOST_PORT}:${RABBITMQ_HOST_PORT}"
+      - "${RABBITMQ_UI_HOST_PORT}:${RABBITMQ_UI_HOST_PORT}"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # -----------------------------------------------------------
+  # 2. BASE DE DATOS (PostgreSQL con múltiples DBs)
+  # -----------------------------------------------------------
+  postgres:
+    image: ${POSTGRES_IMG}
+    container_name: ${POSTGRES_CONTAINER_NAME}
+    ports:
+      # Formato: "${PUERTO_HOST}:PUERTO_CONTENEDOR"
+      - "${POSTGRES_HOST_PORT}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASS}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-dbs.sql:/docker-entrypoint-initdb.d/init-dbs.sql
+    healthcheck:
+      # Actualizamos el healthcheck para que use la variable del usuario
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  rabbitmq_data:
+  postgres_data:
